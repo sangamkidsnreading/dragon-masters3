@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dragon Masters Series — Reading Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1A7A4C;--green-d:#145C38;--green-l:#E8F7EF;
+  --coral:#E05555;--coral-l:#FFF0F0;
+  --navy:#1B2E55;--navy-m:#2C3E6B;
+  --mint:#00A882;--mint-l:#E6F7F3;
+  --bg:#F2F7F4;--white:#fff;
+  --text:#1E2A3A;--soft:#5A6880;--border:#C8DDD3;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito','Nanum Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+.ph{background:linear-gradient(135deg,#0A2E1A,#1A7A4C 55%,#2DAA6A);color:#fff;padding:28px 16px 0;text-align:center;position:relative;overflow:hidden;}
+.ph::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(45,170,106,.3),transparent 55%);}
+.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;position:relative;}
+.ph h1{font-size:clamp(16px,3.5vw,26px);font-weight:900;position:relative;margin-bottom:3px;}
+.ph .sub{font-size:12px;opacity:.7;position:relative;margin-bottom:14px;}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;z-index:1;}
+.tw::-webkit-scrollbar{display:none;}
+.tabs{display:flex;gap:3px;padding:0 8px;min-width:max-content;}
+.tab{flex-shrink:0;padding:10px 12px 13px;background:rgba(255,255,255,.12);border:none;border-radius:10px 10px 0 0;color:rgba(255,255,255,.7);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:3px solid transparent;white-space:nowrap;}
+.tab .ti{font-size:18px;} .tab .tc{font-size:9px;opacity:.7;}
+.tab:hover{background:rgba(255,255,255,.2);color:#fff;}
+.tab.active{background:var(--bg);color:var(--navy);border-bottom:3px solid var(--green);}
+.tab.active .tc{color:var(--green-d);}
+.tab.done-tab .tn::after{content:' ✓';color:#6EEBC4;}
+.pb{background:#fff;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:300;box-shadow:0 2px 8px rgba(27,46,85,.06);}
+.pb-lbl{font-size:12px;font-weight:800;color:var(--soft);}
+.btn-p{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;padding:7px 14px;transition:all .15s;}
+.btn-pa{background:var(--navy-m);color:#fff;}
+.btn-pa:hover{background:var(--navy);}
+.btn-pc{background:var(--green-l);color:var(--green-d);border:1.5px solid rgba(26,122,76,.3);}
+.btn-pc:hover{background:var(--green-d);color:#fff;}
+.panel{display:none;max-width:800px;margin:0 auto;padding:20px 12px 60px;}
+.panel.active{display:block;}
+.ko-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.ko-bar-label{font-size:11px;font-weight:800;color:var(--soft);}
+.btn-ko-all{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--border);background:#fff;color:var(--soft);border-radius:8px;padding:6px 13px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-ko-all:hover{border-color:var(--green);color:var(--green-d);}
+.btn-ko-all.on{background:var(--green-l);border-color:var(--green);color:var(--green-d);}
+.cat{display:flex;align-items:center;gap:8px;margin:16px 0 9px;font-size:10px;font-weight:800;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;}
+.cat::after{content:'';flex:1;height:1px;background:var(--border);}
+.q-card{background:var(--white);border-radius:11px;box-shadow:0 2px 8px rgba(27,46,85,.06);border:1.5px solid var(--border);margin-bottom:9px;overflow:hidden;}
+.q-head{padding:12px 14px 7px;display:flex;align-items:flex-start;gap:9px;}
+.q-num{flex-shrink:0;width:24px;height:24px;background:var(--green-d);color:#fff;border-radius:6px;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:3px;}
+.q-body{flex:1;}
+.q-en{font-size:13.5px;font-weight:700;line-height:1.5;}
+.ko-wrap{margin-top:5px;}
+.btn-ko{display:inline-flex;align-items:center;gap:4px;background:var(--green-l);color:var(--green-d);border:1px solid rgba(26,122,76,.25);border-radius:6px;padding:3px 10px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-ko:hover{background:var(--green-d);color:#fff;}
+.q-ko{font-size:12px;color:var(--soft);font-weight:600;margin-top:5px;padding:6px 10px;background:var(--green-l);border-radius:7px;border-left:3px solid var(--green);display:none;line-height:1.5;}
+.q-ko.visible{display:block;}
+.options{padding:3px 13px 11px;display:flex;flex-direction:column;gap:6px;}
+.opt{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:8px;border:2px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .12s,background .12s;}
+.opt:hover{border-color:var(--green);background:var(--green-l);}
+.opt-key{flex-shrink:0;width:24px;height:24px;border-radius:5px;background:var(--bg);color:var(--soft);font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);transition:all .12s;}
+.opt.sel{border-color:var(--navy-m);background:#EEF2FF;}
+.opt.sel .opt-key{background:var(--navy-m);color:#fff;border-color:var(--navy-m);}
+.q-card.done .opt{cursor:default;pointer-events:none;}
+.q-card.done .opt.ok,.q-card.done .opt.show-ans{border-color:var(--mint);background:var(--mint-l);}
+.q-card.done .opt.ok .opt-key,.q-card.done .opt.show-ans .opt-key{background:var(--mint);color:#fff;border-color:var(--mint);}
+.q-card.done .opt.bad{border-color:var(--coral);background:var(--coral-l);}
+.q-card.done .opt.bad .opt-key{background:var(--coral);color:#fff;border-color:var(--coral);}
+.q-result{display:none;padding:3px 14px 10px;align-items:center;gap:7px;}
+.q-card.done .q-result{display:flex;}
+.rtag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:800;}
+.rtag-ok{background:var(--mint-l);color:var(--mint);}
+.rtag-bad{background:var(--coral-l);color:var(--coral);}
+.rans{font-size:11px;color:var(--soft);font-weight:700;}
+.submit-wrap{background:var(--white);border-radius:14px;box-shadow:0 4px 20px rgba(27,46,85,.09);padding:22px 20px;text-align:center;margin-top:8px;}
+.submit-wrap h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.submit-wrap p{font-size:12px;color:var(--soft);margin-bottom:16px;}
+.btn-go{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;border:none;border-radius:11px;padding:12px 34px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,122,76,.35);transition:all .18s;}
+.btn-go:hover{transform:translateY(-2px);}
+.btn-go:disabled{background:#ccc;box-shadow:none;cursor:not-allowed;transform:none;}
+.score-box{display:none;margin-top:18px;border-radius:13px;background:linear-gradient(135deg,#0A2E1A,#1A7A4C);color:#fff;padding:22px 18px 18px;}
+.score-box.show{display:block;}
+.sc-title{font-size:10px;font-weight:800;opacity:.6;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.sc-big{font-size:42px;font-weight:900;line-height:1;letter-spacing:-1px;}
+.sc-big span{font-size:16px;font-weight:700;opacity:.6;}
+.sc-pct{font-size:12px;opacity:.7;margin-top:3px;}
+.sc-bars{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.sc-bar{flex:1;min-width:80px;background:rgba(255,255,255,.1);border-radius:9px;padding:9px 11px;}
+.sc-bar-label{font-size:9px;font-weight:800;opacity:.6;letter-spacing:.05em;text-transform:uppercase;}
+.sc-bar-val{font-size:18px;font-weight:900;margin-top:2px;}
+.green{color:#6EEBC4;}.red{color:#FF8A8A;}
+.sc-msg{margin-top:14px;background:rgba(255,255,255,.08);border-radius:9px;padding:11px 13px;font-size:12px;font-weight:700;line-height:1.5;}
+.pbar{height:4px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:12px;overflow:hidden;}
+.pbar-fill{height:100%;background:linear-gradient(90deg,#6EEBC4,#2DAA6A);border-radius:2px;transition:width .7s ease;}
+.btn-retry{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;padding:9px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;}
+.btn-retry:hover{background:rgba(255,255,255,.25);}
+.print-book-header{display:none;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm 14mm;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body{background:#fff!important;font-size:10pt;}
+  .ph,.tw,.pb,.submit-wrap,.ko-bar,.btn-ko,.score-box,.q-result{display:none!important;}
+  .panel{display:block!important;padding:0!important;max-width:100%!important;margin:0!important;page-break-before:always;break-before:page;}
+  .panel:first-of-type{page-break-before:avoid;break-before:avoid;}
+  .print-book-header{display:flex!important;align-items:center;gap:10px;background:#1A7A4C!important;color:#fff!important;padding:8px 14px;border-radius:8px;margin-bottom:12px;page-break-inside:avoid;break-inside:avoid;}
+  .pb-icon{font-size:20px;} .pb-title{font-size:13pt;font-weight:900;} .pb-count{font-size:9pt;opacity:.75;margin-left:auto;}
+  .cat{font-size:8pt;margin:10px 0 6px;page-break-after:avoid;break-after:avoid;}
+  .q-card{box-shadow:none!important;border:1px solid #ccc!important;border-radius:6px!important;margin-bottom:7px!important;page-break-inside:avoid!important;break-inside:avoid!important;}
+  .q-head{padding:8px 10px 4px!important;}
+  .q-num{width:20px!important;height:20px!important;font-size:9pt!important;border-radius:4px!important;background:#1A7A4C!important;color:#fff!important;}
+  .q-en{font-size:10pt!important;font-weight:700!important;}
+  .q-ko{display:block!important;font-size:8.5pt!important;margin-top:3px!important;padding:4px 8px!important;}
+  .btn-ko{display:none!important;}
+  .options{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;padding:2px 10px 8px!important;}
+  .opt{padding:5px 8px!important;border:1px solid #ccc!important;border-radius:5px!important;font-size:9.5pt!important;cursor:default!important;pointer-events:none!important;background:#fff!important;}
+  .opt.sel,.opt.ok,.opt.bad,.opt.show-ans{border-color:#ccc!important;background:#fff!important;}
+  .opt-key{width:18px!important;height:18px!important;font-size:9pt!important;background:#eee!important;color:#666!important;border:1px solid #ccc!important;}
+  .opt.sel .opt-key,.opt.ok .opt-key,.opt.bad .opt-key,.opt.show-ans .opt-key{background:#eee!important;color:#666!important;border-color:#ccc!important;}
+  footer{display:block;text-align:center;padding:8px;font-size:8pt;color:#888;}
+}
+body.ps .panel{display:none!important;}
+body.ps .panel.pt{display:block!important;}
+</style>
+</head>
+<body>
+<header class="ph">
+  <div class="badge">📚 Reading Comprehension Quiz · AR 3.0</div>
+  <h1>Dragon Masters Series</h1>
+  <p class="sub">탭 선택 → 풀기 → 채점 · 🇰🇷 버튼으로 한국어 번역 열기 · 총 5권 95문제</p>
+  <div class="tw"><div class="tabs"><button class="tab active" id="tab1" onclick="switchTab(1)"><span class="ti">🌍</span><span class="tn">Rise of Earth</span><span class="tc">20문제</span></button><button class="tab" id="tab2" onclick="switchTab(2)"><span class="ti">☀️</span><span class="tn">Saving Sun</span><span class="tc">20문제</span></button><button class="tab" id="tab3" onclick="switchTab(3)"><span class="ti">💧</span><span class="tn">Secret Water</span><span class="tc">20문제</span></button><button class="tab" id="tab4" onclick="switchTab(4)"><span class="ti">🔥</span><span class="tn">Power Fire</span><span class="tc">20문제</span></button><button class="tab" id="tab5" onclick="switchTab(5)"><span class="ti">🐍</span><span class="tn">Poison Dragon</span><span class="tc">15문제</span></button></div></div>
+</header>
+<div class="pb">
+  <span class="pb-lbl">🖨 인쇄:</span>
+  <button class="btn-p btn-pa" onclick="printAll()">전체 인쇄 (5권)</button>
+  <button class="btn-p btn-pc" onclick="printCurrent()">현재 탭만 인쇄</button>
+</div>
+<div class="panel active" id="panel1">
+<div class="print-book-header"><span class="pb-icon">🌍</span><span class="pb-title">Book 1: Rise of the Earth Dragon</span><span class="pb-count">20문제</span></div><div class="ko-bar"><span class="ko-bar-label">한국어 번역:</span><button class="btn-ko-all" onclick="toggleAllKo(1,this)">🇰🇷 번역 전체 보기</button></div><div class="cat">📖 Story Comprehension</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">1</div><div class="q-body">
+    <div class="q-en">What was Drake doing when the soldier came?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">병사가 왔을 때 드레이크는 무엇을 하고 있었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Feeding animals</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Digging onions</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Playing outside</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Sleeping</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">2</div><div class="q-body">
+    <div class="q-en">How old is Drake?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크는 몇 살인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Six</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Seven</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Eight</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Ten</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">3</div><div class="q-body">
+    <div class="q-en">What is the name of the king?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">왕의 이름은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>King Song</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>King Roland</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>King Griffith</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>King Drake</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">4</div><div class="q-body">
+    <div class="q-en">Who is Griffith?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그리피스는 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>The king's soldier</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A dark wizard</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>The king's wizard</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A dragon master</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">5</div><div class="q-body">
+    <div class="q-en">What did the dragon stone tell Griffith about Drake?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 스톤은 그리피스에게 드레이크에 대해 무엇을 알려주었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He is very smart and brave</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He has the heart of a dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He can be a king's soldier</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He has a magic stone on his farm</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">6</div><div class="q-body">
+    <div class="q-en">What is the name of Drake's dragon?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크의 용 이름은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Vulcan</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shu</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Kepri</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Worm</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">7</div><div class="q-body">
+    <div class="q-en">What kind of dragon is Worm?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜은 어떤 종류의 용인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A fire dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A water dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>An earth dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A sun dragon</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">8</div><div class="q-body">
+    <div class="q-en">What is Rori's dragon's name?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">로리의 용 이름은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Worm</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shu</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Kepri</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Vulcan</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">9</div><div class="q-body">
+    <div class="q-en">What color are Worm's scales?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜의 비늘은 무슨 색인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Red</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Blue</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Brown</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>White</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">10</div><div class="q-body">
+    <div class="q-en">What could Worm NOT do during training? (2 answer)</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜이 훈련 중에 하지 못한 것은 무엇인가요? (정답 2개)</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Crawl</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shoot light</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Blink her eyes</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Fly in the sky</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">11</div><div class="q-body">
+    <div class="q-en">Where does Bo come from?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">보는 어디에서 왔나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>The south</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>The west</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>The east</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>The north</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">12</div><div class="q-body">
+    <div class="q-en">Why couldn't Drake write a letter himself?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크가 직접 편지를 쓸 수 없었던 이유는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>His hand hurt</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He never learned to write</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He lost the pen</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He was too tired</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">13</div><div class="q-body">
+    <div class="q-en">What did Drake dream about?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크는 무엇을 꿈꿨나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Flying in the sky</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A dark cave with dragons</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>His parents in the hometown</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>The king's castle</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">14</div><div class="q-body">
+    <div class="q-en">Why did the dragon masters sneak out at night?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 마스터들이 밤에 몰래 나간 이유는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>To find new spells</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To go back to their homes</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>To take dragons outside</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>To meet the king</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">15</div><div class="q-body">
+    <div class="q-en">What flew into the tunnel and scared Vulcan?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">터널로 날아와 벌칸을 놀라게 한 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A four-headed dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A glowing red orb</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A dark wizard</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A fireball</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">16</div><div class="q-body">
+    <div class="q-en">What happened to the tunnel?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">터널에 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>It got bigger</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>It was flooded with water</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>The walls caved in</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>It disappeared</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">17</div><div class="q-body">
+    <div class="q-en">How did Worm save everyone in the tunnel?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜은 터널에서 어떻게 모두를 구했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He cleared the dark magic</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He broke the rocks with his mind</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He dug a new tunnel</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He called Griffith for help</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">18</div><div class="q-body">
+    <div class="q-en">What glowed when Drake connected with Worm?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크가 웜과 연결되었을 때 무엇이 빛났나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Worm's wings</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>The cave walls</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Drake's dragon stone</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>The torches</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">19</div><div class="q-body">
+    <div class="q-en">What did Griffith tell the king about the tunnel?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그리피스는 터널 사건에 대해 왕에게 무엇이라 말했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>That the dragon masters tried to escape</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>That the dragons tried to escape</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>That the king should find another wizard</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>That the dragon masters tried to steal dragons</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">20</div><div class="q-body">
+    <div class="q-en">What did Griffith say about the red ball of light?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그리피스는 빨간 빛 구슬에 대해 뭐라고 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>It was harmless and beautiful</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He was looking for it for a long time</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Danger may be heading their way</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He wanted and needed it right away</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="submit-wrap">
+  <h3>🌍 Rise of the Earth Dragon 채점하기</h3>
+  <p>20문제 중 <strong id="cnt1">0</strong>문제 선택됨</p>
+  <button class="btn-go" id="btn1" onclick="gradePanel(1)">채점하기 🎯</button>
+  <div class="score-box" id="score1">
+    <div class="sc-title">🏆 SCORE — Rise of the Earth Dragon</div>
+    <div class="sc-big" id="big1">—<span>/20</span></div>
+    <div class="sc-pct" id="pct1"></div>
+    <div class="sc-bars">
+      <div class="sc-bar"><div class="sc-bar-label">✅ 맞은 문제</div><div class="sc-bar-val green" id="ok1">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">❌ 틀린 문제</div><div class="sc-bar-val red" id="bad1">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">⬜ 미선택</div><div class="sc-bar-val" id="skip1">—</div></div>
+    </div>
+    <div class="sc-msg" id="msg1"></div>
+    <div class="pbar"><div class="pbar-fill" id="fill1" style="width:0%"></div></div>
+    <button class="btn-retry" onclick="retryPanel(1)">🔄 다시 풀기</button>
+  </div>
+</div>
+</div><div class="panel" id="panel2">
+<div class="print-book-header"><span class="pb-icon">☀️</span><span class="pb-title">Book 2: Saving the Sun Dragon</span><span class="pb-count">20문제</span></div><div class="ko-bar"><span class="ko-bar-label">한국어 번역:</span><button class="btn-ko-all" onclick="toggleAllKo(2,this)">🇰🇷 번역 전체 보기</button></div><div class="cat">📖 Story Comprehension</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">1</div><div class="q-body">
+    <div class="q-en">What kind of dragon is Kepri?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">케프리는 어떤 종류의 용인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A fire dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A water dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>An earth dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A sun dragon</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">2</div><div class="q-body">
+    <div class="q-en">What happened to Kepri during flying practice?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">비행 연습 중 케프리에게 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She flew too high</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She fell from the sky</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She got lost</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She flew away</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">3</div><div class="q-body">
+    <div class="q-en">Who caught Kepri when she fell?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">케프리가 떨어졌을 때 누가 잡았나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Worm</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shu</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Vulcan</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Griffith</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">4</div><div class="q-body">
+    <div class="q-en">What made Kepri sick?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">케프리를 아프게 만든 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Bad food for breakfast</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Lack of sleep</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Dark magic from the red orb</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Too much training</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">5</div><div class="q-body">
+    <div class="q-en">What can cure a sun dragon according to the book?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">책에 따르면 무엇이 태양 용을 치료할 수 있나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A wizard's new spell</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A special potion</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Its moon dragon twin</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Rest and sleep</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="a">
+  <div class="q-head"><div class="q-num">6</div><div class="q-body">
+    <div class="q-en">What did Drake and Bo bring from Griffith's workshop?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크와 보는 그리피스의 작업실에서 무엇을 가져왔나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Moonbeams and sunflower seeds</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Black feather and fire</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Old spell books and pens</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Gold and silver</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">7</div><div class="q-body">
+    <div class="q-en">Did the healing potion work on Kepri?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">치료 물약이 케프리에게 효과가 있었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Yes, right away</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>No, she got worse</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Yes, after a day</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>No, she was the same</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">8</div><div class="q-body">
+    <div class="q-en">Where did Worm take everyone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜은 모두를 어디로 데려갔나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>To Bo's kingdom</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To Ana's homeland near the pyramids</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>To the dark cave in the basement</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>To the valley</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">9</div><div class="q-body">
+    <div class="q-en">Who is Heru?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">헤루는 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A soldier</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>An emperor of the Kingdom Song</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A boy with a dragon stone</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A wizard</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">10</div><div class="q-body">
+    <div class="q-en">What is the name of Heru's dragon?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">헤루의 용 이름은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Vulcan</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Worm</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Wati</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Shu</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">11</div><div class="q-body">
+    <div class="q-en">What kind of dragon is Wati?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">와티는 어떤 종류의 용인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A fire dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A sun dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>An earth dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A moon dragon</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">12</div><div class="q-body">
+    <div class="q-en">How did Wati heal Kepri?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">와티는 어떻게 케프리를 치료했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>With the bright light of the moon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>With a new magical spell</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>With a dark-colored rainbow ribbon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>With the traditional remedy</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">13</div><div class="q-body">
+    <div class="q-en">Who attacked them inside the pyramid?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">피라미드 안에서 누가 그들을 공격했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Soldiers</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Robbers</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Other dragons</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Wizards</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">14</div><div class="q-body">
+    <div class="q-en">How did Worm protect Ana from the arrow?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜은 어떻게 안나를 화살로부터 보호했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He blocked it with his body</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He stopped it with his mind</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He held it with his tail</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He pushed Ana away</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">15</div><div class="q-body">
+    <div class="q-en">Did Ana decide to leave Kepri with Wati?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">안나는 케프리를 와티와 함께 두기로 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Yes, she left Kepri</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>No, Kepri came back with Ana</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She couldn't decide</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Griffith decided for her</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">16</div><div class="q-body">
+    <div class="q-en">What happened to Ana's dragon stone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">안나의 드래곤 스톤에 무슨 일이 있었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>It was dropped</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>It was broken</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>It started glowing</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>It was missing</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">17</div><div class="q-body">
+    <div class="q-en">Who is Diego?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">디에고는 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A soldier</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A king's friend</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Another wizard</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A dragon master</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">18</div><div class="q-body">
+    <div class="q-en">Who is the evil wizard?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">사악한 마법사는 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Griffith</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Diego</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Heru</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Maldred</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">19</div><div class="q-body">
+    <div class="q-en">What did Drake tell King Roland about Kepri's cure?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크는 왕에게 케프리의 치료에 대해 뭐라고 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He told the whole truth</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He said Griffith made a potion</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He said he is the one who cured her</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He said she got better on her own</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">20</div><div class="q-body">
+    <div class="q-en">Why did Drake lie to the king?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크가 왕에게 거짓말을 한 이유는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He wanted to stand out from other dragon masters</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To protect Griffith and Worm's powers</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He was scared of the king</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Bo told him to lie</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="submit-wrap">
+  <h3>☀️ Saving the Sun Dragon 채점하기</h3>
+  <p>20문제 중 <strong id="cnt2">0</strong>문제 선택됨</p>
+  <button class="btn-go" id="btn2" onclick="gradePanel(2)">채점하기 🎯</button>
+  <div class="score-box" id="score2">
+    <div class="sc-title">🏆 SCORE — Saving the Sun Dragon</div>
+    <div class="sc-big" id="big2">—<span>/20</span></div>
+    <div class="sc-pct" id="pct2"></div>
+    <div class="sc-bars">
+      <div class="sc-bar"><div class="sc-bar-label">✅ 맞은 문제</div><div class="sc-bar-val green" id="ok2">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">❌ 틀린 문제</div><div class="sc-bar-val red" id="bad2">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">⬜ 미선택</div><div class="sc-bar-val" id="skip2">—</div></div>
+    </div>
+    <div class="sc-msg" id="msg2"></div>
+    <div class="pbar"><div class="pbar-fill" id="fill2" style="width:0%"></div></div>
+    <button class="btn-retry" onclick="retryPanel(2)">🔄 다시 풀기</button>
+  </div>
+</div>
+</div><div class="panel" id="panel3">
+<div class="print-book-header"><span class="pb-icon">💧</span><span class="pb-title">Book 3: Secret of the Water Dragon</span><span class="pb-count">20문제</span></div><div class="ko-bar"><span class="ko-bar-label">한국어 번역:</span><button class="btn-ko-all" onclick="toggleAllKo(3,this)">🇰🇷 번역 전체 보기</button></div><div class="cat">📖 Story Comprehension</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">1</div><div class="q-body">
+    <div class="q-en">What new thing did the dragon masters try on Shu?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 마스터들이 슈에게 처음 시도한 새로운 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A helmet</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A collar</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A saddle</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Armor</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">2</div><div class="q-body">
+    <div class="q-en">What did Bo find on his pillow?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">보는 베개에서 무엇을 발견했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>An old magic ball</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A black feather</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A red stone</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A gold coin</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">3</div><div class="q-body">
+    <div class="q-en">What happened to the dragon stone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 스톤에 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>It broke</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Someone tried to steal it</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>It turned red</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>It disappeared</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">4</div><div class="q-body">
+    <div class="q-en">Who tried to steal the dragon stone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 스톤을 훔치려 한 사람은 누구였나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Rori</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Drake</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Bo</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A soldier</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">5</div><div class="q-body">
+    <div class="q-en">Why did Bo try to steal the stone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">보가 스톤을 훔치려 한 이유는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>To help Drake and Worm</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To save his family from prison</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>To have bigger power</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>To be the best dragon master</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">6</div><div class="q-body">
+    <div class="q-en">Who put Bo's family in prison?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">보의 가족을 감옥에 넣은 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>King Roland</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Maldred</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Emperor Song</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Diego</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">7</div><div class="q-body">
+    <div class="q-en">What is the Raven Guard?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">레이븐 가드는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A group of dragons</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A group of skilled fighters</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A type of magic</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A castle guard team</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">8</div><div class="q-body">
+    <div class="q-en">What did the Raven Guard use to make Rori and Ana tell the truth?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">레이븐 가드가 로리와 안나가 원하지 않는 진실을 말하게 한 도구는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A spell book</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A magic sword</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A red crystal</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A black feather</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">9</div><div class="q-body">
+    <div class="q-en">Who stole the dragon stone from Griffith's workshop?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그리피스의 작업실에서 드래곤 스톤을 훔친 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Bo</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>The Raven Guard spy</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Maldred</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Drake</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">10</div><div class="q-body">
+    <div class="q-en">How did they chase the thief?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그들은 어떻게 도둑을 쫓았나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>On foot</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>On horses</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>By flying on dragons</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>By Worm's mind power</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">11</div><div class="q-body">
+    <div class="q-en">Who got the dragon stone back?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 스톤을 되찾은 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Drake</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Griffith</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Ana</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Rori</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">12</div><div class="q-body">
+    <div class="q-en">How did the Raven Guard spy escape?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">레이븐 가드 스파이는 어떻게 도망쳤나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He flew away on his dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He used red dust to disappear</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He ran into the forest</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He disguised himself as a tree</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">13</div><div class="q-body">
+    <div class="q-en">What is Shu's secret power?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">슈의 비밀 능력은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She can fly very fast</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She can wash away any spell</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She can make new spells</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She can become invisible</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">14</div><div class="q-body">
+    <div class="q-en">How did Shu help Emperor Song?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">슈는 황제 송을 어떻게 도왔나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She fought the guards</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She washed away Maldred's dark spell on him</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She gave him water</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She carried him away</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">15</div><div class="q-body">
+    <div class="q-en">What attacked them in the Emperor's throne room?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">황제의 왕좌방에서 그들을 공격한 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Raven Guards</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Red orbs</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A dark dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Fire balls</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">16</div><div class="q-body">
+    <div class="q-en">How did Worm destroy the red orbs?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜은 빨간 구슬들을 어떻게 파괴했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>With fire</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>With water</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>With his green mind power</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>By eating them</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">17</div><div class="q-body">
+    <div class="q-en">What did Shu do to help Diego?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">슈는 디에고를 어떻게 도왔나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She sprayed misty water to wake him up</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She washed away the spell</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She carried him home</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She fought Maldred for him</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">18</div><div class="q-body">
+    <div class="q-en">What did Diego see in his deep sleep?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">디에고는 깊은 잠 속에서 무엇을 보았나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A glowing dragon stone</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Maldred with a four-headed dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>King Roland and Griffith</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A new wizard and dragon masters</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">19</div><div class="q-body">
+    <div class="q-en">What is true about the story?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">이야기의 내용과 일치하는 내용은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>All the dragon stones were glowing</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>The main dragon stone turned red</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Bo's dragon stone started glowing</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Shu left King Roland's castle</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">20</div><div class="q-body">
+    <div class="q-en">What did Griffith say they must do next?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">그리피스는 다음에 무엇을 해야 한다고 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Hide the dragons</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Find Maldred and stop him</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Find new dragon masters</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Build a bigger castle</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="submit-wrap">
+  <h3>💧 Secret of the Water Dragon 채점하기</h3>
+  <p>20문제 중 <strong id="cnt3">0</strong>문제 선택됨</p>
+  <button class="btn-go" id="btn3" onclick="gradePanel(3)">채점하기 🎯</button>
+  <div class="score-box" id="score3">
+    <div class="sc-title">🏆 SCORE — Secret of the Water Dragon</div>
+    <div class="sc-big" id="big3">—<span>/20</span></div>
+    <div class="sc-pct" id="pct3"></div>
+    <div class="sc-bars">
+      <div class="sc-bar"><div class="sc-bar-label">✅ 맞은 문제</div><div class="sc-bar-val green" id="ok3">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">❌ 틀린 문제</div><div class="sc-bar-val red" id="bad3">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">⬜ 미선택</div><div class="sc-bar-val" id="skip3">—</div></div>
+    </div>
+    <div class="sc-msg" id="msg3"></div>
+    <div class="pbar"><div class="pbar-fill" id="fill3" style="width:0%"></div></div>
+    <button class="btn-retry" onclick="retryPanel(3)">🔄 다시 풀기</button>
+  </div>
+</div>
+</div><div class="panel" id="panel4">
+<div class="print-book-header"><span class="pb-icon">🔥</span><span class="pb-title">Book 4: Power of the Fire Dragon</span><span class="pb-count">20문제</span></div><div class="ko-bar"><span class="ko-bar-label">한국어 번역:</span><button class="btn-ko-all" onclick="toggleAllKo(4,this)">🇰🇷 번역 전체 보기</button></div><div class="cat">📖 Story Comprehension</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">1</div><div class="q-body">
+    <div class="q-en">Why was King Roland visiting the valley?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">롤랜드 왕은 왜 계곡을 방문했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>To punish the dragon masters</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To see what the dragons could do</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>To cheer for dragon masters</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>To train with Griffith</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">2</div><div class="q-body">
+    <div class="q-en">Where did the king plan to take some dragons?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">왕은 용 일부를 어디로 데려갈 계획이었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>To the war field</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>To the kingdom of Arkwood</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>To the mountains</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>To Bo's kingdom</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">3</div><div class="q-body">
+    <div class="q-en">What went wrong during Vulcan's show?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">벌칸의 쇼 중에 무엇이 잘못되었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He fell, and his wings hurt</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Rori fell from Vulcan</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>His fire went toward King Roland</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He wouldn't move</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">4</div><div class="q-body">
+    <div class="q-en">Who saved King Roland from the fire?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">불에서 롤랜드 왕을 구한 것은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Rori</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Griffith</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Worm</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A guard</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">5</div><div class="q-body">
+    <div class="q-en">Which dragons did the king choose for the festival?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">왕이 축제를 위해 선택한 용은 어떤 용이었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Worm and Vulcan</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shu and Kepri</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>All four dragons</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Only Vulcan</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">6</div><div class="q-body">
+    <div class="q-en">Who stayed behind at the castle?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">성에 남은 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Bo and Ana</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Drake and Rori</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Griffith and Diego</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>All dragon masters</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">7</div><div class="q-body">
+    <div class="q-en">Who came to watch over the castle?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">성을 지키러 온 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>King Roland</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Queen Rose</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Diego</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Emperor Song</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">8</div><div class="q-body">
+    <div class="q-en">What message did Worm send to Drake?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">웜이 드레이크에게 보낸 메시지는 무엇이었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>You should go to Queen Rose's castle</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>We must save King Roland</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Trouble is coming</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>I miss you</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">9</div><div class="q-body">
+    <div class="q-en">How many heads does the hydra have?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">히드라는 머리가 몇 개인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Two</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Three</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Four</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Five</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">10</div><div class="q-body">
+    <div class="q-en">Who was riding the hydra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">히드라를 타고 있던 사람은 누구였나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Diego</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>King Roland</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Heru</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Maldred</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">11</div><div class="q-body">
+    <div class="q-en">What does the hydra shoot?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">히드라는 무엇을 쏘나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Fire</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Water</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Poison</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Blood</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">12</div><div class="q-body">
+    <div class="q-en">What does the red dragon stone have?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">빨간 드래곤 스톤은 무엇을 가지고 있나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A healing power</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A dark magic to control dragons</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A dark magic to make people fall asleep</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A dark magic to stop everything</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">13</div><div class="q-body">
+    <div class="q-en">What did Maldred do to Worm?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">말드레드는 웜에게 무엇을 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He set him free</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He captured Worm in a red bubble</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He turned him invisible</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He petted his neck to comfort him</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">14</div><div class="q-body">
+    <div class="q-en">Who came back to help fight Maldred?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">말드레드와 싸우기 위해 돌아온 사람들은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>King Roland and Queen Rose</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Shu and Hydra</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Ana, Bo, and Griffith</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>The Raven Guards</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">15</div><div class="q-body">
+    <div class="q-en">What destroyed the red dragon stone?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드레이크는 빨간 드래곤 스톤을 어떻게 파괴했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He threw fire at it</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He smacked it out of Maldred's hand</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Worm broke it</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Griffith used a spell</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">16</div><div class="q-body">
+    <div class="q-en">What happened to Maldred at the end of the battle?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">전투 끝에 말드레드에게 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He escaped from the underground prison</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He was sent to the wizard's council prison</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He gave up on all his dragons</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He disappeared forever</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">17</div><div class="q-body">
+    <div class="q-en">What did Rori finally achieve?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">로리가 마침내 이루어낸 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She became the best dragon master</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She flew back to her hometown</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She connected with Vulcan</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She became a wizard</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">18</div><div class="q-body">
+    <div class="q-en">What did the hydra do after the battle?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">전투 후 히드라는 어떻게 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She flew back to Maldred's castle</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She came to stay with the dragon masters</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She attacked again</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She went to sleep</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">19</div><div class="q-body">
+    <div class="q-en">What will the dragon stone choose next?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">드래곤 스톤이 다음에 선택할 것은 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A new wizard</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A new castle</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A new dragon master for the hydra</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>A new king</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">20</div><div class="q-body">
+    <div class="q-en">How did Queen Rose react to the dragons?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">로즈 여왕은 용들에게 어떤 반응을 보였나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Afraid and scared</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Upset and angry</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Impressed and fascinated</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Disappointed and embarrassed</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="submit-wrap">
+  <h3>🔥 Power of the Fire Dragon 채점하기</h3>
+  <p>20문제 중 <strong id="cnt4">0</strong>문제 선택됨</p>
+  <button class="btn-go" id="btn4" onclick="gradePanel(4)">채점하기 🎯</button>
+  <div class="score-box" id="score4">
+    <div class="sc-title">🏆 SCORE — Power of the Fire Dragon</div>
+    <div class="sc-big" id="big4">—<span>/20</span></div>
+    <div class="sc-pct" id="pct4"></div>
+    <div class="sc-bars">
+      <div class="sc-bar"><div class="sc-bar-label">✅ 맞은 문제</div><div class="sc-bar-val green" id="ok4">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">❌ 틀린 문제</div><div class="sc-bar-val red" id="bad4">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">⬜ 미선택</div><div class="sc-bar-val" id="skip4">—</div></div>
+    </div>
+    <div class="sc-msg" id="msg4"></div>
+    <div class="pbar"><div class="pbar-fill" id="fill4" style="width:0%"></div></div>
+    <button class="btn-retry" onclick="retryPanel(4)">🔄 다시 풀기</button>
+  </div>
+</div>
+</div><div class="panel" id="panel5">
+<div class="print-book-header"><span class="pb-icon">🐍</span><span class="pb-title">Book 5: Song of the Poison Dragon</span><span class="pb-count">15문제</span></div><div class="ko-bar"><span class="ko-bar-label">한국어 번역:</span><button class="btn-ko-all" onclick="toggleAllKo(5,this)">🇰🇷 번역 전체 보기</button></div><div class="cat">📖 Story Comprehension</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">1</div><div class="q-body">
+    <div class="q-en">What is the name of the new dragon master and where does she come from?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">새로운 드래곤 마스터의 이름과 출신지는 무엇인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Tracey — Bo's kingdom</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Petra — Queen Rose's castle</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Petra — The Southern Lands</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Petra — The Northern Lands</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="a">
+  <div class="q-head"><div class="q-num">2</div><div class="q-body">
+    <div class="q-en">Which is NOT called Petra's dragon?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라의 용을 부르는 말이 아닌 것을 고르세요.</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>A dark evil dragon</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>A four-headed dragon</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>A poison dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Hydra</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">3</div><div class="q-body">
+    <div class="q-en">Who was the dragon expert in Petra's family?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라의 가족 중 용 전문가는 누구였나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Her father</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Cosmo</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Diego</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Griffith</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">4</div><div class="q-body">
+    <div class="q-en">How did Petra feel about her dragon at first?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라는 처음에 자신의 용에 대해 어떻게 느꼈나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Bored</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Proud</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Terrified</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Interested</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">5</div><div class="q-body">
+    <div class="q-en">What did the king want to show Queen Rose?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">왕은 로즈 여왕에게 무엇을 보여주고 싶었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>His big castle</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>His skillful wizards</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>The new dragon</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>His brave army</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">6</div><div class="q-body">
+    <div class="q-en">What happened when the hydra got nervous?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">히드라가 긴장했을 때 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She flew away from the castle</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She shot poison mist at King Roland</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She hid in the underground cave</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She roared loudly at Queen Rose</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">7</div><div class="q-body">
+    <div class="q-en">What happened to King Roland?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">롤랜드 왕에게 무슨 일이 생겼나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He got really angry</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He got very sick</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He ran away</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He fell off the dragon</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">8</div><div class="q-body">
+    <div class="q-en">What did the villagers want to do with the dragons?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">마을 사람들은 용에게 무엇을 하고 싶어했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Keep them as pets</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Feed them more</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Send them away</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Train them</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">9</div><div class="q-body">
+    <div class="q-en">At the beginning, which of the following is true about Petra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">이야기 초반부에 페트라에 대한 설명으로 옳은 것을 고르세요.</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>She didn't know anything about the dragons.</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>She easily adapted herself to life in the castle.</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>She was excited about giving her dragon a name.</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>She had a different eating culture from other dragon masters.</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">10</div><div class="q-body">
+    <div class="q-en">Who got poisoned trying to stop Petra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라를 막으려다 독에 맞은 사람은 누구인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Bo</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Rori</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Griffith</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Drake</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">11</div><div class="q-body">
+    <div class="q-en">How did the hydra heal Drake and King Roland?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">히드라는 드레이크와 롤랜드 왕을 어떻게 치료했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>With water</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>With Worm's mind power</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>With a beautiful song</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>With a potion</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="b">
+  <div class="q-head"><div class="q-num">12</div><div class="q-body">
+    <div class="q-en">When did Petra finally connect with the hydra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라가 마침내 히드라와 연결된 것은 언제인가요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>On the first day</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>When her tears fell on her stone</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>After she fed him roast beef</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>When she gave him a new name</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="d">
+  <div class="q-head"><div class="q-num">13</div><div class="q-body">
+    <div class="q-en">How many voices did Petra hear from the hydra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라는 히드라에게서 몇 개의 목소리를 들었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>One</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Two</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Three</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Four</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">14</div><div class="q-body">
+    <div class="q-en">What did King Roland say about the dragons after he was healed?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">치료 후 롤랜드 왕은 용에 대해 뭐라고 했나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>He sent them away</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>He locked them up</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>He wouldn't give up on them</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>He became afraid of them</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="q-card" data-ans="c">
+  <div class="q-head"><div class="q-num">15</div><div class="q-body">
+    <div class="q-en">What name did Petra give the hydra?</div>
+    <div class="ko-wrap"><button class="btn-ko" onclick="toggleKo(this)">🇰🇷 번역 보기</button><div class="q-ko">페트라는 히드라에게 어떤 이름을 지어 주었나요?</div></div>
+  </div></div>
+  <div class="options"><div class="opt" data-k="a" onclick="pick(this)"><span class="opt-key">a</span>Storm</div>
+<div class="opt" data-k="b" onclick="pick(this)"><span class="opt-key">b</span>Star</div>
+<div class="opt" data-k="c" onclick="pick(this)"><span class="opt-key">c</span>Zera</div>
+<div class="opt" data-k="d" onclick="pick(this)"><span class="opt-key">d</span>Luna</div>
+</div>
+  <div class="q-result"></div>
+</div><div class="submit-wrap">
+  <h3>🐍 Song of the Poison Dragon 채점하기</h3>
+  <p>15문제 중 <strong id="cnt5">0</strong>문제 선택됨</p>
+  <button class="btn-go" id="btn5" onclick="gradePanel(5)">채점하기 🎯</button>
+  <div class="score-box" id="score5">
+    <div class="sc-title">🏆 SCORE — Song of the Poison Dragon</div>
+    <div class="sc-big" id="big5">—<span>/15</span></div>
+    <div class="sc-pct" id="pct5"></div>
+    <div class="sc-bars">
+      <div class="sc-bar"><div class="sc-bar-label">✅ 맞은 문제</div><div class="sc-bar-val green" id="ok5">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">❌ 틀린 문제</div><div class="sc-bar-val red" id="bad5">—</div></div>
+      <div class="sc-bar"><div class="sc-bar-label">⬜ 미선택</div><div class="sc-bar-val" id="skip5">—</div></div>
+    </div>
+    <div class="sc-msg" id="msg5"></div>
+    <div class="pbar"><div class="pbar-fill" id="fill5" style="width:0%"></div></div>
+    <button class="btn-retry" onclick="retryPanel(5)">🔄 다시 풀기</button>
+  </div>
+</div>
+</div>
+<footer style="text-align:center;padding:22px;font-size:12px;color:#5A6880;">
+  © 2026 KRSA R&amp;D. All rights reserved. · <strong style="color:#007A65">KidsNReading</strong>
+</footer>
+<script>
+var totals={1:20,2:20,3:20,4:20,5:15};var NC=5;
+function switchTab(n){for(var i=1;i<=NC;i++){document.getElementById('tab'+i).classList.toggle('active',i===n);document.getElementById('panel'+i).classList.toggle('active',i===n);}window.scrollTo({top:0,behavior:'smooth'});}
+function toggleKo(btn){var ko=btn.nextElementSibling;var on=ko.classList.toggle('visible');btn.textContent=on?'🇰🇷 번역 닫기':'🇰🇷 번역 보기';}
+function toggleAllKo(pid,btn){var panel=document.getElementById('panel'+pid);var on=btn.classList.toggle('on');panel.querySelectorAll('.q-ko').forEach(function(k){k.classList.toggle('visible',on);});panel.querySelectorAll('.btn-ko').forEach(function(b){b.textContent=on?'🇰🇷 번역 닫기':'🇰🇷 번역 보기';});btn.textContent=on?'🙈 번역 전체 숨기기':'🇰🇷 번역 전체 보기';}
+function pick(el){var card=el.closest('.q-card');if(!card||card.classList.contains('done'))return;card.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel');});el.classList.add('sel');var pid=el.closest('.panel').id.replace('panel','');document.getElementById('cnt'+pid).textContent=document.getElementById('panel'+pid).querySelectorAll('.opt.sel').length;}
+function gradePanel(pid){var panel=document.getElementById('panel'+pid);var cards=panel.querySelectorAll('.q-card');var ok=0,bad=0,skip=0;cards.forEach(function(card){var ans=card.dataset.ans;var sel=card.querySelector('.opt.sel');var cel=card.querySelector('.opt[data-k="'+ans+'"]');card.classList.add('done');if(cel)cel.classList.add('show-ans');var res=card.querySelector('.q-result');if(!sel){skip++;res.innerHTML='<span class="rtag rtag-bad">⬜ 미선택</span><span class="rans">정답: <b>'+ans.toUpperCase()+'</b></span>';}else if(sel.dataset.k===ans){sel.classList.add('ok');ok++;res.innerHTML='<span class="rtag rtag-ok">✓ 정답!</span>';}else{sel.classList.add('bad');bad++;res.innerHTML='<span class="rtag rtag-bad">✗ 오답</span><span class="rans">정답: <b>'+ans.toUpperCase()+'</b></span>';}});var total=totals[pid];var pct=Math.round(ok/total*100);document.getElementById('big'+pid).innerHTML=ok+'<span>/'+total+'</span>';document.getElementById('pct'+pid).textContent='정답률 '+pct+'%';document.getElementById('ok'+pid).textContent=ok;document.getElementById('bad'+pid).textContent=bad;document.getElementById('skip'+pid).textContent=skip;document.getElementById('fill'+pid).style.width=pct+'%';var msgs=['💪 다시 도전해 봐요!','📖 조금 더 읽어봐요!','👍 좋아요! 틀린 문제를 확인해 봐요.','😊 잘했어요! 조금 더 연습하면 완벽해져요!','🌟 훌륭해요! 거의 다 맞혔어요!','🏆 완벽해요!'];document.getElementById('msg'+pid).textContent=msgs[pct===100?5:pct>=90?4:pct>=80?3:pct>=70?2:pct>=60?1:0];document.getElementById('score'+pid).classList.add('show');document.getElementById('btn'+pid).disabled=true;document.getElementById('tab'+pid).classList.add('done-tab');setTimeout(function(){document.getElementById('score'+pid).scrollIntoView({behavior:'smooth',block:'center'});},150);}
+function retryPanel(pid){var panel=document.getElementById('panel'+pid);panel.querySelectorAll('.q-card').forEach(function(card){card.classList.remove('done');card.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel','ok','bad','show-ans');});card.querySelector('.q-result').innerHTML='';});document.getElementById('score'+pid).classList.remove('show');document.getElementById('btn'+pid).disabled=false;document.getElementById('cnt'+pid).textContent='0';document.getElementById('tab'+pid).classList.remove('done-tab');window.scrollTo({top:0,behavior:'smooth'});}
+function printAll(){document.body.classList.remove('ps');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('pt');});window.print();}
+function printCurrent(){var pid=1;for(var i=1;i<=NC;i++){if(document.getElementById('tab'+i).classList.contains('active')){pid=i;break;}}document.body.classList.add('ps');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('pt');});document.getElementById('panel'+pid).classList.add('pt');window.print();setTimeout(function(){document.body.classList.remove('ps');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('pt');});},1000);}
+</script>
+</body>
+</html>
